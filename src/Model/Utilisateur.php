@@ -34,4 +34,21 @@ class Utilisateur
 
         return $user === false ? null : $user;
     }
+
+    /**
+     * Cherche un utilisateur à partir de son identifiant.
+     *
+     * @param int $id Identifiant de l'utilisateur
+     *
+     * @return array<string, mixed>|null Les données de l'utilisateur, ou null s'il n'existe pas
+     */
+    public function findById(int $id): ?array
+    {
+        $statement = $this->pdo->prepare('SELECT * FROM utilisateur WHERE id_utilisateur = :id');
+        $statement->execute(['id' => $id]);
+
+        $user = $statement->fetch();
+
+        return $user === false ? null : $user;
+    }
 }

@@ -10,7 +10,12 @@
 $currentUser = $_SESSION['user'] ?? null;
 $isAdmin     = $currentUser !== null && $currentUser['role'] === 'admin';
 $escape      = fn (mixed $value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+
+// Message temporaire : lu une fois puis supprimé de la session
+$flash = $_SESSION['flash'] ?? null;
+unset($_SESSION['flash']);
 ?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -48,6 +53,9 @@ $escape      = fn (mixed $value): string => htmlspecialchars((string) $value, EN
     </header>
 
     <main class="container flex-grow-1 mt-4">
+         <?php if ($flash !== null) : ?>
+            <div class="alert alert-secondary" role="alert"><?= $escape($flash) ?></div>
+        <?php endif; ?>
         <?= $content ?>
     </main>
 

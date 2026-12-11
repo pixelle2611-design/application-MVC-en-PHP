@@ -1,7 +1,7 @@
 <?php
 
 declare(strict_types=1);
-
+use App\Controller\TrajetController;
 use App\Controller\AuthController;
 use App\Controller\HomeController;
 use App\Core\Router;
@@ -19,5 +19,7 @@ $router->get('/', HomeController::class, 'index');
 $router->get('/connexion', AuthController::class, 'showLogin');
 $router->post('/connexion', AuthController::class, 'login');
 $router->get('/deconnexion', AuthController::class, 'logout');
+$router->get('/trajets/creer', TrajetController::class, 'showCreate');
+$router->post('/trajets/creer', TrajetController::class, 'store');
 
 $router->dispatch((string) $_SERVER['REQUEST_METHOD'], (string) $_SERVER['REQUEST_URI']);

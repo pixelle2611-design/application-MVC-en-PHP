@@ -54,4 +54,35 @@ class Trajet
 
         return $statement->fetchAll();
     }
+
+    /**
+     * Enregistre un nouveau trajet.
+     *
+     * @param array{
+     *     date_heure_depart: string,
+     *     date_heure_arrivee: string,
+     *     places_total: int,
+     *     places_disponibles: int,
+     *     id_agence_depart: int,
+     *     id_agence_arrivee: int,
+     *     id_auteur: int
+     * } $data Données déjà validées du trajet
+     *
+     * @return int Identifiant du trajet créé
+     */
+    public function create(array $data): int
+    {
+        $statement = $this->pdo->prepare(
+            'INSERT INTO trajet
+                (date_heure_depart, date_heure_arrivee, places_total, places_disponibles,
+                 id_agence_depart, id_agence_arrivee, id_auteur)
+             VALUES
+                (:date_heure_depart, :date_heure_arrivee, :places_total, :places_disponibles,
+                 :id_agence_depart, :id_agence_arrivee, :id_auteur)'
+        );
+
+        $statement->execute($data);
+
+        return (int) $this->pdo->lastInsertId();
+    }
 }
