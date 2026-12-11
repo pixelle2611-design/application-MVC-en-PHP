@@ -51,12 +51,15 @@ $escape      = fn (mixed $value): string => htmlspecialchars((string) $value, EN
                                     data-bs-target="#modal-trajet-<?= (int) $trajet['id_trajet'] ?>">
                                 &#128065;
                             </button>
-                            <?php if ($isAuthor) : ?>
-                                <a class="btn btn-link p-0" title="Modifier"
-                                   href="/trajets/modifier?id=<?= (int) $trajet['id_trajet'] ?>">&#9998;</a>
-                                <a class="btn btn-link p-0" title="Supprimer"
-                                   href="/trajets/supprimer?id=<?= (int) $trajet['id_trajet'] ?>">&#128465;&#65039;</a>
-                            <?php endif; ?>
+  <?php if ($isAuthor) : ?>
+         <a class="btn btn-link p-0" title="Modifier"
+             href="/trajets/modifier?id=<?= (int) $trajet['id_trajet'] ?>">&#9998;</a>
+    <form action="/trajets/supprimer" method="post" class="d-inline"
+          onsubmit="return confirm('Supprimer ce trajet ?');">
+        <input type="hidden" name="id" value="<?= (int) $trajet['id_trajet'] ?>">
+        <button type="submit" class="btn btn-link p-0" title="Supprimer">&#128465;&#65039;</button>
+    </form>
+<?php endif; ?>
                         </td>
                     <?php endif; ?>
                 </tr>

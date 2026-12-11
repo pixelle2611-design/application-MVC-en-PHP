@@ -56,6 +56,23 @@ class Trajet
     }
 
     /**
+     * Cherche un trajet à partir de son identifiant.
+     *
+     * @param int $id Identifiant du trajet
+     *
+     * @return array<string, mixed>|null Les données du trajet, ou null s'il n'existe pas
+     */
+    public function findById(int $id): ?array
+    {
+        $statement = $this->pdo->prepare('SELECT * FROM trajet WHERE id_trajet = :id');
+        $statement->execute(['id' => $id]);
+
+        $trajet = $statement->fetch();
+
+        return $trajet === false ? null : $trajet;
+    }
+
+    /**
      * Enregistre un nouveau trajet.
      *
      * @param array{
@@ -84,5 +101,53 @@ class Trajet
         $statement->execute($data);
 
         return (int) $this->pdo->lastInsertId();
+    }
+
+    /**
+     * Met à jour un trajet existant. L'auteur n'est jamais modifié.
+     *
+     * @param int $id Identifiant du trajet à modifier
+     * @param array{
+     *     date_heure_depart: string,
+     *     date_heure_arrivee: string,
+     *     places_total: int,
+     *     places_disponibles: int,
+     *     id_agence_depart: int,
+     *     id_agence_arrivee: int
+     * } $data Données déjà validées du trajet
+     *
+     * @return bool True si un trajet a été modifié
+     */
+    public function update(int $id, array $data): bool
+    {
+        $statement = $this->pdo->prepare(
+            'UPDATE trajet
+             SET date_heure_depart = :date_heure_depart,
+                 date_heure_arrivee = :date_heure_arrivee,
+                 places_total = :places_total,
+                 places_disponibles = :places_disponibles,
+                 id_agence_depart = :id_agence_depart,
+                 id_agence_arrivee = :id_agence_arrivee
+             WHERE id_trajet = :id'
+        );
+
+        $statement->execute($data + ['id' => $id]);
+
+        return $statement->rowCount() > 0;
+    }
+
+    /**
+     * Supprime un trajet.
+     *
+     * @param int $id Identifiant du trajet à supprimer
+     *
+     * @return bool True si un trajet a été supprimé
+     */
+    public function delete(int $id): bool
+    {
+        $statement = $this->pdo->prepare('DELETE FROM trajet WHERE id_trajet = :id');
+        $statement->execute(['id' => $id]);
+
+        return $statement->rowCount() > 0;
     }
 }

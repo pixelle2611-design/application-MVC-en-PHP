@@ -21,5 +21,8 @@ $router->post('/connexion', AuthController::class, 'login');
 $router->get('/deconnexion', AuthController::class, 'logout');
 $router->get('/trajets/creer', TrajetController::class, 'showCreate');
 $router->post('/trajets/creer', TrajetController::class, 'store');
+$router->get('/trajets/modifier', TrajetController::class, 'showEdit');
+$router->post('/trajets/modifier', TrajetController::class, 'update');
+$router->post('/trajets/supprimer', TrajetController::class, 'delete');
 
 $router->dispatch((string) $_SERVER['REQUEST_METHOD'], (string) $_SERVER['REQUEST_URI']);

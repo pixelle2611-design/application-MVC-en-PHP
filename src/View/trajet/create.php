@@ -1,15 +1,19 @@
 <?php
 /**
- * Formulaire de création d'un trajet.
+ * Formulaire de création ou de modification d'un trajet.
  *
- * @var array<string, mixed>                 $user    Utilisateur connecté
- * @var array<int, array<string, mixed>>     $agences Liste des agences
- * @var array<string, string>                $old     Valeurs déjà saisies
- * @var array<string, string>                $errors  Messages d'erreur par champ
+ * @var string                           $title          Titre de la page
+ * @var string                           $formAction     Adresse d'envoi du formulaire
+ * @var string                           $submitLabel    Texte du bouton d'envoi
+ * @var int                              $minDisponibles Minimum de places disponibles
+ * @var array<string, mixed>             $user           Utilisateur connecté
+ * @var array<int, array<string, mixed>> $agences        Liste des agences
+ * @var array<string, string>            $old            Valeurs à afficher dans les champs
+ * @var array<string, string>            $errors         Messages d'erreur par champ
  */
 
-$escape = fn (mixed $value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
-$value  = fn (string $field): string => $escape($old[$field] ?? '');
+$escape  = fn (mixed $value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+$value   = fn (string $field): string => $escape($old[$field] ?? '');
 $invalid = fn (string $field): string => isset($errors[$field]) ? ' is-invalid' : '';
 
 /**
@@ -21,9 +25,9 @@ $feedback = function (string $field) use ($errors, $escape): void {
     }
 };
 ?>
-<h2 class="mb-4">Créer un trajet</h2>
+<h2 class="mb-4"><?= $escape($title) ?></h2>
 
-<form action="/trajets/creer" method="post" class="col-lg-8">
+<form action="<?= $escape($formAction) ?>" method="post" class="col-lg-8">
 
     <fieldset class="mb-4">
         <legend class="h5">Vos informations</legend>
@@ -103,13 +107,14 @@ $feedback = function (string $field) use ($errors, $escape): void {
             <div class="col-md-6">
                 <label for="places_disponibles" class="form-label">Places disponibles</label>
                 <input type="number" class="form-control<?= $invalid('places_disponibles') ?>"
-                       id="places_disponibles" name="places_disponibles" min="1" max="9" value="<?= $value('places_disponibles') ?>" required>
+                       id="places_disponibles" name="places_disponibles" min="<?= (int) $minDisponibles ?>" max="9"
+                       value="<?= $value('places_disponibles') ?>" required>
                 <?php $feedback('places_disponibles'); ?>
             </div>
 
         </div>
     </fieldset>
 
-    <button type="submit" class="btn btn-primary">Créer le trajet</button>
+    <button type="submit" class="btn btn-primary"><?= $escape($submitLabel) ?></button>
     <a href="/" class="btn btn-secondary">Annuler</a>
 </form>
