@@ -18,6 +18,7 @@ $escape      = fn (mixed $value): string => htmlspecialchars((string) $value, EN
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $escape($title ?? 'Touche pas au klaxon') ?></title>
     <link rel="stylesheet" href="/css/main.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </head>
 <body class="d-flex flex-column min-vh-100">
 
