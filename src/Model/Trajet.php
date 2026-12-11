@@ -54,7 +54,36 @@ class Trajet
 
         return $statement->fetchAll();
     }
+    /**
+     * Retourne tous les trajets, passés et complets compris (vue administrateur).
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function findAll(): array
+    {
+        $sql = 'SELECT t.id_trajet,
+                       t.date_heure_depart,
+                       t.date_heure_arrivee,
+                       t.places_total,
+                       t.places_disponibles,
+                       ad.nom AS agence_depart,
+                       aa.nom AS agence_arrivee,
+                       u.nom AS auteur_nom,
+                       u.prenom AS auteur_prenom
+                FROM trajet t
+                JOIN agence ad ON ad.id_agence = t.id_agence_depart
+                JOIN agence aa ON aa.id_agence = t.id_agence_arrivee
+                JOIN utilisateur u ON u.id_utilisateur = t.id_auteur
+                ORDER BY t.date_heure_depart ASC';
 
+        $statement = $this->pdo->query($sql);
+
+        if ($statement === false) {
+            return [];
+        }
+
+        return $statement->fetchAll();
+    }
     /**
      * Cherche un trajet à partir de son identifiant.
      *

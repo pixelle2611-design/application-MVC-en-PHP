@@ -19,6 +19,27 @@ class Utilisateur
     }
 
     /**
+     * Retourne tous les utilisateurs, classés par nom puis prénom.
+     * Le mot de passe n'est volontairement pas sélectionné.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function findAll(): array
+    {
+        $statement = $this->pdo->query(
+            'SELECT id_utilisateur, nom, prenom, telephone, email, role
+             FROM utilisateur
+             ORDER BY nom ASC, prenom ASC'
+        );
+
+        if ($statement === false) {
+            return [];
+        }
+
+        return $statement->fetchAll();
+    }
+
+    /**
      * Cherche un utilisateur à partir de son adresse email.
      *
      * @param string $email Adresse email saisie
@@ -51,4 +72,4 @@ class Utilisateur
 
         return $user === false ? null : $user;
     }
-}
+   }
